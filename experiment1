@@ -1,0 +1,27 @@
+import numpy as np
+
+# Create a 4x4 matrix (4 students and 4 subjects)
+student_scores = np.array([
+    [85, 78, 92, 88],
+    [90, 82, 85, 80],
+    [76, 88, 89, 90],
+    [95, 91, 94, 86]
+])
+
+# Calculate average marks of each subject
+average_scores = np.mean(student_scores, axis=0)
+
+# Display average marks
+subjects = ['Math', 'Science', 'English', 'History']
+
+print("Average Marks of Each Subject:")
+
+for i in range(4):
+    print(subjects[i], ":", average_scores[i])
+
+# Find the subject with the highest average
+highest_index = np.argmax(average_scores)
+
+print("\nSubject with Highest Average:",
+      subjects[highest_index])
+print("Highest Average Score:", average_scores[highest_index])
